@@ -39,6 +39,17 @@
   .service-photo-card .service-photo{height:auto!important;aspect-ratio:2/1}
 }
 
+
+/* Acabamento lateral das fotos: sangria interna controlada, sem mexer no card. */
+.service-photo-card .service-photo{
+  width:calc(100% + 32px)!important;
+  max-width:none!important;
+  margin-left:-16px!important;
+  margin-right:-16px!important;
+  aspect-ratio:2/1;
+  border-bottom:4px solid var(--gold);
+}
+.service-photo-card{overflow:hidden!important;padding:0!important}
 </style>
 </head>
 <body>
