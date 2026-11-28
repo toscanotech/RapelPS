@@ -240,10 +240,50 @@ body.quick-lead-open{overflow:hidden}
  .contact-hours{padding:17px 15px;gap:12px}
 }
 
+
+/* Menu completo e confortável em desktop/tablet; compacto ao rolar. */
+@media(min-width:901px){
+  .nav{gap:12px}
+  .brand{font-size:1rem;gap:7px;white-space:nowrap}
+  .navlinks{gap:clamp(8px,1.25vw,17px);font-size:.83rem;white-space:nowrap}
+  .navlinks .btn{padding:9px 15px;min-height:42px}
+}
+@media(min-width:651px) and (max-width:1050px){
+  .header:not(.is-compact) .menu-toggle{display:block}
+  .header:not(.is-compact) .navlinks{
+    display:none;position:absolute;top:76px;right:16px;left:auto;
+    width:min(320px,calc(100vw - 32px));padding:18px;
+    background:#fff;border-radius:18px;box-shadow:0 16px 36px #102c5430;
+    flex-direction:column;align-items:stretch;gap:7px;
+  }
+  .header:not(.is-compact) .navlinks.open{display:flex}
+  .header:not(.is-compact) .navlinks.open a{padding:7px}
+}
+/* Ondas ancoradas ao centro exato do logotipo, e não ao card. */
+.hero-art::before,.hero-art::after{display:none}
+.hero-art .symbol{position:relative;isolation:isolate;margin-top:30px;overflow:visible}
+.hero-art .symbol::before,.hero-art .symbol::after{
+  content:"";position:absolute;top:50%;left:50%;z-index:0;
+  width:100%;aspect-ratio:1;border:1.5px solid rgba(255,255,255,.48);
+  border-radius:50%;box-shadow:0 0 17px rgba(255,255,255,.09);
+  pointer-events:none;
+  animation:rapel-water-ripple-refined 5.8s cubic-bezier(.18,.48,.34,1) infinite;
+}
+.hero-art .symbol::after{animation-delay:-2.9s}
+.hero-art .symbol img{position:relative;z-index:2}
+@media(max-width:650px){
+  .hero-art .symbol{margin-top:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art .symbol::before,.hero-art .symbol::after{
+   animation:none!important;opacity:.15!important;
+   transform:translate(-50%,-50%) scale(1.12)!important
+ }
+}
 </style>
 </head>
 <body>
-<header class="header"><div class="container nav"><a class="brand" href="#inicio" aria-label="Rapel PS Multiservice, início"><img class="brand-logo brand-logo-official" src="/rapelps-logo-oficial.svg" alt="Logo oficial Rapel PS Multiservice" width="44" height="44">Rapel PS <span style="font-weight:500">Multiservice</span></a><button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="navlinks" id="menu" aria-label="Menu principal"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a><a class="btn btn-primary" href="#contato">Solicitar orçamento</a></nav></div></header>
+<header class="header"><div class="container nav"><a class="brand" href="#inicio" aria-label="Rapel PS Multiservice, início"><img class="brand-logo brand-logo-official" src="/rapelps-logo-oficial.svg" alt="Logo oficial Rapel PS Multiservice" width="44" height="44">Rapel PS <span style="font-weight:500">Multiservice</span></a><button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="navlinks" id="menu" aria-label="Menu principal"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#diferenciais">Diferenciais</a><a href="#como-funciona">Como funciona</a><a href="#contato">Atendimento</a><a class="btn btn-primary" href="#contato">Solicitar orçamento</a></nav></div></header>
 <main>
 <section id="inicio" class="hero"><div class="container hero-layout"><div><span class="pill">🛠️ Serviços residenciais, comerciais e prediais</span><h1>Sua estrutura em boas mãos. <em>Cuidado em cada detalhe.</em></h1><p>Limpeza, reparos, telhados, calhas, vidros e manutenção em um só lugar. Soluções práticas para cuidar do seu patrimônio.</p><div class="actions"><a href="#contato" class="btn btn-primary">Solicitar orçamento ↗</a><a href="#servicos" class="btn btn-light">Conhecer os serviços</a></div></div><div class="hero-art" aria-label="Rapel PS Multiservice"><div class="symbol"><img src="/rapelps-logo-oficial.svg" alt="Rapel PS Multiservice — logo oficial" width="195" height="195"></div><p>Profissionalismo em cada detalhe</p></div></div></section>
 <div class="strip"><div class="container strip-grid"><span>✓ Atendimento residencial</span><span>✓ Atendimento empresarial</span><span>✓ Condomínios</span><span>✓ Serviços variados</span></div></div>
