@@ -315,9 +315,8 @@ toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');to
       ...(notes?['Observações: '+notes]:[])
     ].join('\n');
     const url='https://wa.me/5548984808801?text='+encodeURIComponent(message);
-    const tab=window.open(url,'_blank','noopener,noreferrer');
-    if(!tab)window.location.href=url;
-    closeLead();
+    // Navegação direta evita bloqueio de pop-ups em navegadores internos.
+    window.location.href=url;
   });
 })();
 
