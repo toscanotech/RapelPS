@@ -201,6 +201,45 @@ body.quick-lead-open{overflow:hidden}
 @media(max-width:650px){.quick-lead-overlay{align-items:flex-end;padding:10px}.quick-lead-dialog{width:100%;padding:26px 21px calc(23px + env(safe-area-inset-bottom,0px));border-radius:23px;max-height:calc(100dvh - 20px)}}
 @media(prefers-reduced-motion:reduce){.quick-lead-dialog{animation:none}}
 
+
+/* Navegação com transparência progressiva controlada pela rolagem. */
+.header{
+  background:rgba(255,255,255,var(--header-alpha,1));
+  box-shadow:0 3px 22px rgba(16,44,84,calc(.07 * var(--header-alpha,1)));
+}
+.header:not(.is-compact) .brand,
+.header:not(.is-compact) .navlinks:not(.open){opacity:var(--header-alpha,1)}
+.header.is-compact .navlinks.open{opacity:1}
+@media(max-width:650px){
+ .header:not(.is-compact) .navlinks.open{opacity:1}
+}
+/* Contato simplificado com formulário logo abaixo e horário em destaque. */
+.contact-layout{
+  grid-template-columns:minmax(0,1fr);
+  gap:26px;
+  max-width:760px;
+  margin-inline:auto;
+}
+.contact-heading .title{margin:0 0 24px}
+.contact-hours{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:18px 20px;
+  border:1px solid rgba(255,255,255,.30);
+  border-radius:18px;
+  background:rgba(255,255,255,.10);
+}
+.contact-hours-icon{font-size:2rem;line-height:1;flex:none}
+.contact-hours strong{display:block;font-size:1rem;line-height:1.3;color:#fff}
+.contact-hours span:not(.contact-hours-icon){display:block;color:#fff;font-size:clamp(1.09rem,2.8vw,1.32rem);font-weight:750;line-height:1.4}
+.contact .form{width:100%}
+@media(max-width:650px){
+ .contact-layout{gap:22px}
+ .contact-heading .title{margin-bottom:18px}
+ .contact-hours{padding:17px 15px;gap:12px}
+}
+
 </style>
 </head>
 <body>
@@ -221,7 +260,7 @@ body.quick-lead-open{overflow:hidden}
 </div></div></section>
 <section id="diferenciais" class="advantages"><div class="container"><span class="eyebrow">Por que escolher a Rapel PS?</span><h2 class="title">Mais praticidade. Mais cuidado.</h2><p class="lead">Uma empresa multisserviços que atende diferentes necessidades de manutenção e conservação.</p><div class="advantages-grid"><div class="advantage"><div class="emoji">🛠️</div><b>Várias soluções</b><p>Serviços de limpeza, instalação e reparo em um só contato.</p></div><div class="advantage"><div class="emoji">🏘️</div><b>Para diferentes espaços</b><p>Atendimentos residenciais, empresariais e para condomínios.</p></div><div class="advantage"><div class="emoji">💬</div><b>Contato simplificado</b><p>Solicite uma avaliação e explique o que precisa diretamente pelo WhatsApp.</p></div></div></div></section>
 <section id="como-funciona"><div class="container"><div class="section-heading"><span class="eyebrow">Como funciona</span><h2 class="title">Seu orçamento em três passos</h2></div><div class="steps"><div class="step"><span class="number">1</span><h3>Escolha o serviço</h3><p>Conte para nós qual manutenção, limpeza ou instalação você precisa.</p></div><div class="step"><span class="number">2</span><h3>Envie os detalhes</h3><p>Preencha o formulário e envie sua solicitação pelo WhatsApp.</p></div><div class="step"><span class="number">3</span><h3>Alinhe a avaliação</h3><p>A equipe conversa com você para entender a necessidade e os próximos passos.</p></div></div></div></section>
-<section id="contato" class="contact"><div class="container contact-layout"><div><span class="eyebrow">Contato e orçamento</span><h2 class="title">Vamos cuidar do seu próximo projeto?</h2><p>Preencha os dados ao lado para abrir uma mensagem pronta no WhatsApp da Rapel PS.</p><div class="contact-info"><a href="https://wa.me/5548984808801" target="_blank" rel="noopener noreferrer">💬 WhatsApp: (48) 98480-8801</a><a href="mailto:rapelpsfloripa@gmail.com">✉️ rapelpsfloripa@gmail.com</a><a href="https://www.instagram.com/rapelps/" target="_blank" rel="noopener noreferrer">◎ Instagram: @rapelps</a><span>🕘 Segunda a sexta, 08h às 18h</span></div></div><form class="form" id="quote-form"><div><label for="name">Seu nome</label><input id="name" name="name" required autocomplete="name" placeholder="Como podemos chamar você?"></div><div><label for="service">Serviço desejado</label><select id="service" name="service" required><option value="">Selecione um serviço</option><option>Limpeza de vidros</option><option>Limpeza de fachadas</option><option>Limpeza de placas solares</option><option>Limpeza de calhas</option><option>Limpeza de telhados</option><option>Troca e instalação de telhados</option><option>Limpeza de caixa-d'água</option><option>Reparos e manutenção</option><option>Outros serviços</option></select></div><div><label for="city">Cidade / bairro</label><input id="city" name="city" required placeholder="Onde será o atendimento?"></div><div><label for="details">Conte um pouco mais (opcional)</label><textarea id="details" name="details" placeholder="Descreva sua necessidade"></textarea></div><button class="btn btn-primary" type="submit">Enviar solicitação pelo WhatsApp ↗</button><small>Ao clicar, você será direcionado ao WhatsApp para confirmar o envio.</small></form></div></section>
+<section id="contato" class="contact"><div class="container contact-layout"><div class="contact-heading"><h2 class="title">Faça um orçamento</h2><div class="contact-hours"><span class="contact-hours-icon" aria-hidden="true">🕘</span><div><strong>Horário de atendimento</strong><span>Segunda a sexta, das 8h às 18h</span></div></div></div><form class="form" id="quote-form"><div><label for="name">Seu nome</label><input id="name" name="name" required autocomplete="name" placeholder="Como podemos chamar você?"></div><div><label for="service">Serviço desejado</label><select id="service" name="service" required><option value="">Selecione um serviço</option><option>Limpeza de vidros</option><option>Limpeza de fachadas</option><option>Limpeza de placas solares</option><option>Limpeza de calhas</option><option>Limpeza de telhados</option><option>Troca e instalação de telhados</option><option>Limpeza de caixa-d'água</option><option>Reparos e manutenção</option><option>Outros serviços</option></select></div><div><label for="city">Cidade / bairro</label><input id="city" name="city" required placeholder="Onde será o atendimento?"></div><div><label for="details">Conte um pouco mais (opcional)</label><textarea id="details" name="details" placeholder="Descreva sua necessidade"></textarea></div><button class="btn btn-primary" type="submit">Enviar solicitação pelo WhatsApp ↗</button><small>Ao clicar, você será direcionado ao WhatsApp para confirmar o envio.</small></form></div></section>
 </main>
 <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> Rapel PS Multiservice. Todos os direitos reservados.</span><span>Desenvolvido por <a href="https://toscanotech.com.br/" target="_blank" rel="noopener noreferrer">ToscanoTech</a></span></div></footer>
 <button class="floating" id="quick-lead-open" type="button" aria-label="Solicitar orçamento pelo WhatsApp" aria-haspopup="dialog" aria-controls="quick-lead-overlay" title="Solicitar orçamento pelo WhatsApp"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.52.074-.792.371c-.272.298-1.04 1.016-1.04 2.48s1.064 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.45h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.74.98.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.895 9.82 9.82 0 0 1 2.893 6.989c-.002 5.45-4.437 9.884-9.886 9.884m8.413-18.3A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.158 11.89a11.85 11.85 0 0 0 1.587 5.93L.057 24l6.326-1.659a11.88 11.88 0 0 0 5.664 1.443h.005c6.554 0 11.89-5.335 11.893-11.89a11.82 11.82 0 0 0-3.48-8.414Z"/></svg></button>
@@ -252,7 +291,11 @@ body.quick-lead-open{overflow:hidden}
 <script>
 const toggle=document.querySelector('#menu-toggle'),menu=document.querySelector('#menu');const siteHeader=document.querySelector('.header');
 const updateCompactHeader=()=>{
- const compact=window.scrollY>110;
+ // A faixa do menu desaparece gradualmente conforme o usuário rola a página.
+ const y=window.scrollY;
+ const fade=Math.max(0,Math.min(1,(y-24)/144));
+ const compact=fade>=1;
+ siteHeader.style.setProperty('--header-alpha',String(1-fade));
  siteHeader.classList.toggle('is-compact',compact);
  if(!compact && menu.classList.contains('open')){
   menu.classList.remove('open');
