@@ -177,6 +177,30 @@
  .motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important;transition:none!important}
 }
 
+
+/* Formulário rápido do WhatsApp — botão flutuante */
+.floating{border:0;cursor:pointer}
+body.quick-lead-open{overflow:hidden}
+.quick-lead-overlay[hidden]{display:none}
+.quick-lead-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,16,38,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.quick-lead-dialog{position:relative;width:min(100%,480px);max-height:min(90dvh,730px);overflow-y:auto;background:#fff;color:var(--ink);border-radius:26px;padding:32px;box-shadow:0 24px 75px rgba(0,10,29,.35);animation:quick-lead-enter .25s ease-out}
+.quick-lead-close{position:absolute;top:14px;right:14px;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:#eef3fa;color:var(--blue);font-size:24px;line-height:1}
+.quick-lead-heading{display:flex;align-items:center;gap:12px;padding-right:30px}
+.quick-lead-bubble{display:grid;place-items:center;width:49px;height:49px;border-radius:15px;background:#e6faef;color:#128c51;flex:none}
+.quick-lead-bubble svg{width:27px;height:27px;fill:currentColor}
+.quick-lead-dialog h2{font-size:1.4rem;line-height:1.2;margin:0;color:var(--blue)}
+.quick-lead-intro{color:var(--muted);font-size:.94rem;margin:12px 0 20px}
+.quick-lead-form{display:grid;gap:15px}
+.quick-lead-form label{display:block;font-weight:750;font-size:.91rem}
+.quick-lead-form input,.quick-lead-form select,.quick-lead-form textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #cbd6e5;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+.quick-lead-form textarea{resize:vertical;min-height:96px}
+.quick-lead-submit{width:100%;border:0;background:#25d366;color:#073b21;min-height:50px;margin-top:2px}
+.quick-lead-submit:hover{background:#1fc45c}
+.quick-lead-note{font-size:.79rem;line-height:1.45;color:var(--muted);margin:0}
+@keyframes quick-lead-enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.quick-lead-overlay{align-items:flex-end;padding:10px}.quick-lead-dialog{width:100%;padding:26px 21px calc(23px + env(safe-area-inset-bottom,0px));border-radius:23px;max-height:calc(100dvh - 20px)}}
+@media(prefers-reduced-motion:reduce){.quick-lead-dialog{animation:none}}
+
 </style>
 </head>
 <body>
@@ -200,7 +224,31 @@
 <section id="contato" class="contact"><div class="container contact-layout"><div><span class="eyebrow">Contato e orçamento</span><h2 class="title">Vamos cuidar do seu próximo projeto?</h2><p>Preencha os dados ao lado para abrir uma mensagem pronta no WhatsApp da Rapel PS.</p><div class="contact-info"><a href="https://wa.me/5548984808801" target="_blank" rel="noopener noreferrer">💬 WhatsApp: (48) 98480-8801</a><a href="mailto:rapelpsfloripa@gmail.com">✉️ rapelpsfloripa@gmail.com</a><a href="https://www.instagram.com/rapelps/" target="_blank" rel="noopener noreferrer">◎ Instagram: @rapelps</a><span>🕘 Segunda a sexta, 08h às 18h</span></div></div><form class="form" id="quote-form"><div><label for="name">Seu nome</label><input id="name" name="name" required autocomplete="name" placeholder="Como podemos chamar você?"></div><div><label for="service">Serviço desejado</label><select id="service" name="service" required><option value="">Selecione um serviço</option><option>Limpeza de vidros</option><option>Limpeza de fachadas</option><option>Limpeza de placas solares</option><option>Limpeza de calhas</option><option>Limpeza de telhados</option><option>Troca e instalação de telhados</option><option>Limpeza de caixa-d'água</option><option>Reparos e manutenção</option><option>Outros serviços</option></select></div><div><label for="city">Cidade / bairro</label><input id="city" name="city" required placeholder="Onde será o atendimento?"></div><div><label for="details">Conte um pouco mais (opcional)</label><textarea id="details" name="details" placeholder="Descreva sua necessidade"></textarea></div><button class="btn btn-primary" type="submit">Enviar solicitação pelo WhatsApp ↗</button><small>Ao clicar, você será direcionado ao WhatsApp para confirmar o envio.</small></form></div></section>
 </main>
 <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> Rapel PS Multiservice. Todos os direitos reservados.</span><span>Desenvolvido por <a href="https://toscanotech.com.br/" target="_blank" rel="noopener noreferrer">ToscanoTech</a></span></div></footer>
-<a class="floating" href="https://wa.me/5548984808801?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp" title="Conversar pelo WhatsApp"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.52.074-.792.371c-.272.298-1.04 1.016-1.04 2.48s1.064 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.45h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.74.98.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.895 9.82 9.82 0 0 1 2.893 6.989c-.002 5.45-4.437 9.884-9.886 9.884m8.413-18.3A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.158 11.89a11.85 11.85 0 0 0 1.587 5.93L.057 24l6.326-1.659a11.88 11.88 0 0 0 5.664 1.443h.005c6.554 0 11.89-5.335 11.893-11.89a11.82 11.82 0 0 0-3.48-8.414Z"/></svg></a>
+<button class="floating" id="quick-lead-open" type="button" aria-label="Solicitar orçamento pelo WhatsApp" aria-haspopup="dialog" aria-controls="quick-lead-overlay" title="Solicitar orçamento pelo WhatsApp"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.52.074-.792.371c-.272.298-1.04 1.016-1.04 2.48s1.064 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.45h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.74.98.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.895 9.82 9.82 0 0 1 2.893 6.989c-.002 5.45-4.437 9.884-9.886 9.884m8.413-18.3A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.158 11.89a11.85 11.85 0 0 0 1.587 5.93L.057 24l6.326-1.659a11.88 11.88 0 0 0 5.664 1.443h.005c6.554 0 11.89-5.335 11.893-11.89a11.82 11.82 0 0 0-3.48-8.414Z"/></svg></button>
+
+<div id="quick-lead-overlay" class="quick-lead-overlay" hidden>
+  <div class="quick-lead-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-lead-title" aria-describedby="quick-lead-description">
+    <button id="quick-lead-close" class="quick-lead-close" type="button" aria-label="Fechar formulário">×</button>
+    <div class="quick-lead-heading">
+      <span class="quick-lead-bubble" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.52.074-.792.371c-.272.298-1.04 1.016-1.04 2.48s1.064 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.45h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.74.98.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.895 9.82 9.82 0 0 1 2.893 6.989c-.002 5.45-4.437 9.884-9.886 9.884m8.413-18.3A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.158 11.89a11.85 11.85 0 0 0 1.587 5.93L.057 24l6.326-1.659a11.88 11.88 0 0 0 5.664 1.443h.005c6.554 0 11.89-5.335 11.893-11.89a11.82 11.82 0 0 0-3.48-8.414Z"/></svg></span>
+      <h2 id="quick-lead-title">Solicite seu orçamento</h2>
+    </div>
+    <p class="quick-lead-intro" id="quick-lead-description">Conte o que você precisa e fale diretamente com a equipe da Rapel PS.</p>
+    <form id="quick-lead-form" class="quick-lead-form">
+      <label for="quick-lead-name">Seu nome *<input id="quick-lead-name" name="name" autocomplete="name" maxlength="100" placeholder="Como podemos chamar você?" required></label>
+      <label for="quick-lead-service">Serviço desejado *<select id="quick-lead-service" name="service" required>
+        <option value="">Selecione um serviço</option>
+        <option>Limpeza de vidros</option><option>Limpeza de fachadas</option><option>Limpeza de placas solares</option>
+        <option>Limpeza de calhas</option><option>Limpeza de telhados</option><option>Troca e instalação de telhados</option>
+        <option>Limpeza de caixa-d'água</option><option>Reparos e manutenção</option><option>Outros serviços</option>
+      </select></label>
+      <label for="quick-lead-notes">Observações (opcional)<textarea id="quick-lead-notes" name="notes" maxlength="1000" placeholder="Conte mais detalhes sobre o que precisa..."></textarea></label>
+      <button class="btn quick-lead-submit" type="submit">Enviar pelo WhatsApp ↗</button>
+      <p class="quick-lead-note">O WhatsApp abrirá com a mensagem preenchida. Basta confirmar o envio para a empresa receber sua solicitação.</p>
+    </form>
+  </div>
+</div>
+
 <script>
 const toggle=document.querySelector('#menu-toggle'),menu=document.querySelector('#menu');const siteHeader=document.querySelector('.header');
 const updateCompactHeader=()=>{
@@ -215,6 +263,63 @@ const updateCompactHeader=()=>{
 window.addEventListener('scroll',updateCompactHeader,{passive:true});
 updateCompactHeader();
 toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));document.querySelector('#year').textContent=new Date().getFullYear();const select=document.querySelector('#service');document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{select.value=a.dataset.service}));document.querySelector('#quote-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const v=id=>document.getElementById(id).value.trim();const msg=['Olá! Vim pelo site da Rapel PS Multiservice e gostaria de solicitar um orçamento.','','Nome: '+v('name'),'Serviço: '+v('service'),'Local: '+v('city'),v('details')?'Detalhes: '+v('details'):''].filter(Boolean).join('\n');window.open('https://wa.me/5548984808801?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')});
+
+
+/* Captura rápida do lead via botão flutuante de WhatsApp. */
+(()=>{
+  const openButton=document.getElementById('quick-lead-open');
+  const overlay=document.getElementById('quick-lead-overlay');
+  const closeButton=document.getElementById('quick-lead-close');
+  const leadForm=document.getElementById('quick-lead-form');
+  const leadName=document.getElementById('quick-lead-name');
+  let previousFocus=null;
+  function openLead(){
+    previousFocus=document.activeElement;
+    overlay.hidden=false;
+    document.body.classList.add('quick-lead-open');
+    openButton.setAttribute('aria-expanded','true');
+    leadName.focus();
+  }
+  function closeLead(){
+    overlay.hidden=true;
+    document.body.classList.remove('quick-lead-open');
+    openButton.setAttribute('aria-expanded','false');
+    (previousFocus&&previousFocus.isConnected?previousFocus:openButton).focus();
+  }
+  openButton.setAttribute('aria-expanded','false');
+  openButton.addEventListener('click',openLead);
+  closeButton.addEventListener('click',closeLead);
+  overlay.addEventListener('click',event=>{if(event.target===overlay)closeLead()});
+  document.addEventListener('keydown',event=>{
+    if(overlay.hidden)return;
+    if(event.key==='Escape'){event.preventDefault();closeLead();return}
+    if(event.key==='Tab'){
+      const focusable=[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])')];
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+    }
+  });
+  leadForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!leadForm.reportValidity())return;
+    const name=leadName.value.trim();
+    const service=document.getElementById('quick-lead-service').value;
+    const notes=document.getElementById('quick-lead-notes').value.trim();
+    if(!name){leadName.focus();return}
+    const message=[
+      'Olá! Vim pelo site da Rapel PS Multiservice e gostaria de solicitar um orçamento.',
+      '',
+      'Nome: '+name,
+      'Serviço desejado: '+service,
+      ...(notes?['Observações: '+notes]:[])
+    ].join('\n');
+    const url='https://wa.me/5548984808801?text='+encodeURIComponent(message);
+    const tab=window.open(url,'_blank','noopener,noreferrer');
+    if(!tab)window.location.href=url;
+    closeLead();
+  });
+})();
 
 /* Revelação progressiva de seções, textos e cards, sem bloquear conteúdo. */
 (()=>{
